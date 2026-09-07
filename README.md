@@ -41,7 +41,7 @@ python3 skills/ya-direct-combinatorial-creatives/scripts/check_official_docs.py
 Skill entrypoint:
 `skills/ya-direct-combinatorial-creatives/SKILL.md`.
 
-The source tree currently contains unreleased post-`v1.0.0` improvements.
-Publication and global installation are separate operations.
+Current release line: `v1.1.0`, with data/no-data hypothesis routing and the
+versioned creative handoff contract.
 
 Suite architecture: [ARCHITECTURE.md](ARCHITECTURE.md).

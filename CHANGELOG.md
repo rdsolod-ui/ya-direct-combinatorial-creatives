@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-09-07
 
 - Route usable historical data to `$ya-direct-hypothesis-planning` and no-data
   discovery to `$ya-direct-create-new-hypothesis`.
