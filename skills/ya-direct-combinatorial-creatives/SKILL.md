@@ -1,0 +1,98 @@
+---
+name: ya-direct-combinatorial-creatives
+description: Prepare, audit, adapt, and package image systems for Yandex Direct combinatorial ads. Use for creative briefs, image requirements, aspect-ratio families, smart-center crop previews, moderation preflight, image-copy-landing compatibility, asset naming, manifests, or a controlled upload plan. Keep external advertising changes behind explicit approval.
+---
+
+# Yandex Direct Combinatorial Creatives
+
+Build an evidence-backed creative package, not a single isolated banner.
+
+## Default workflow
+
+1. Separate confirmed facts, assumptions, and missing inputs. Never invent an
+   offer, price, date, audience, right, legal disclaimer, or landing claim.
+2. Choose one context: `general_epc`, `carousel`, `product_gallery`, or
+   `mobile_app`. Read [official-requirements.md](references/official-requirements.md)
+   and the matching context section before applying limits.
+3. Plan 3–5 genuinely different visual concepts when the brief and traffic
+   justify them. Read [banner-design-system.md](references/banner-design-system.md).
+4. Treat every possible image/headline/text/CTA/landing combination as a
+   claim. Read [combinatorial-compatibility.md](references/combinatorial-compatibility.md).
+5. Inspect final exports with `scripts/inspect_images.py`; generate approximate
+   1:1, 4:3, 3:4, and 16:9 crop previews with
+   `scripts/render_crop_previews.py`.
+6. Record source, rights, concept, ratio, and stable asset ID in `manifest.json`.
+   Use `scripts/build_manifest.py` as a starting point, then complete the
+   human-owned fields.
+7. Validate the whole bundle with `scripts/validate_asset_bundle.py`. An
+   unknown compatibility cell, unconfirmed rights status, regulated-category
+   gap, or technical error blocks `READY_FOR_UPLOAD`.
+8. Produce `action-preview.md` before any external action. Use
+   `scripts/plan_action.py` to classify the step and request action-time
+   approval for uploads, AI generation, saves, moderation, launch, or delete.
+9. After an approved external write, perform readback and report the actual
+   result. Never equate a click with a verified change.
+
+## Rule classes
+
+- `HARD_TECH`: deterministic platform limit; block the package.
+- `MODERATION`: published content rule; block or require human review.
+- `YANDEX_REC`: recommendation; warn, never present as a guaranteed rejection.
+- `DESIGN_INFERENCE`: banner-system guidance derived from placement mechanics.
+- `CONTEXT`: apply only to the selected campaign/placement profile.
+- `GAP`: missing evidence or unreliable automation; fail closed.
+- `MUTATION`: external state change; stop for exact approval.
+
+Keep `verified_at`, source URL, context, and severity attached to changeable
+rules. Do not claim that crop previews reproduce the exact rendering of every
+Yandex placement.
+
+## Output contract
+
+Prefer this package:
+
+```text
+output/
+├── brief.normalized.yaml
+├── concepts.md
+├── assets/originals/
+├── assets/delivery/
+├── previews/
+├── manifest.json
+├── compatibility.csv
+├── technical-report.json
+├── moderation-risk-report.md
+├── measurement-plan.md
+└── action-preview.md
+```
+
+Statuses progress through `DRAFT`, `TECHNICALLY_VALID`,
+`HUMAN_REVIEW_REQUIRED`, `READY_FOR_APPROVAL`, `READY_FOR_UPLOAD`,
+`UPLOADED_UNVERIFIED`, and `VERIFIED`. Do not skip states.
+
+## References by task
+
+- Platform limits and context routing:
+  [official-requirements.md](references/official-requirements.md)
+- Composition, hierarchy, safe zones, concept families:
+  [banner-design-system.md](references/banner-design-system.md)
+- Four aspect ratios and smart centers:
+  [aspect-ratios-and-smart-centers.md](references/aspect-ratios-and-smart-centers.md)
+- Moderation, provenance, and human-review gaps:
+  [moderation-and-legal.md](references/moderation-and-legal.md)
+- Cartesian compatibility and fail-closed readiness:
+  [combinatorial-compatibility.md](references/combinatorial-compatibility.md)
+- Naming and measurement:
+  [measurement-and-naming.md](references/measurement-and-naming.md)
+- Current editor controls and selectors:
+  [live-ui-map.md](references/live-ui-map.md)
+- Browser and publication gates:
+  [browser-and-publication-safety.md](references/browser-and-publication-safety.md)
+
+## Non-goals
+
+Do not autonomously change campaigns, targeting, bids, budgets, strategies,
+goals, ads, moderation state, or publication state. Do not upload files or send
+prompts/images to a third-party AI service unless that exact transmission is
+authorized. Do not use legacy `TextAd` update for a multi-variant responsive
+ad; native `ResponsiveAd` contracts and readback are mandatory.

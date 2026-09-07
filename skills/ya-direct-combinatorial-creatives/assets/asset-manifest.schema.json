@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ya-direct-combinatorial-creatives/asset-manifest.schema.json",
+  "title": "Yandex Direct combinatorial creative manifest",
+  "type": "object",
+  "required": ["schema_version", "campaign_context", "rights_status", "assets", "copy_sets"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "campaign_context": {"enum": ["general_epc", "carousel", "product_gallery", "mobile_app"]},
+    "rights_status": {"enum": ["unknown", "pending", "confirmed"]},
+    "legal_category": {"type": ["string", "null"]},
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "path", "sha256", "concept_id", "rights_status"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "concept_id": {"type": ["string", "null"]},
+          "rights_status": {"enum": ["unknown", "pending", "confirmed"]},
+          "source": {"type": ["string", "null"]},
+          "focal_point": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number", "minimum": 0, "maximum": 1},
+              "y": {"type": "number", "minimum": 0, "maximum": 1}
+            },
+            "required": ["x", "y"]
+          }
+        }
+      }
+    },
+    "copy_sets": {
+      "type": "object",
+      "required": ["headline_ids", "text_ids", "cta_ids", "landing_ids"],
+      "properties": {
+        "headline_ids": {"type": "array", "items": {"type": "string"}},
+        "text_ids": {"type": "array", "items": {"type": "string"}},
+        "cta_ids": {"type": "array", "items": {"type": "string"}},
+        "landing_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

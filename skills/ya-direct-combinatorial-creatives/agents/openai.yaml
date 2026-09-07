@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yandex Direct Creative System"
+  short_description: "Проверка и упаковка изображений комбинаторных объявлений"
+  default_prompt: "Собери безопасный пакет изображений для комбинаторного объявления Яндекс Директа: проверь бриф, требования, кропы, совместимость и mutation gates."

@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-09-07",
+  "route_pattern": "/dna/banners-edit?...&is-new=1",
+  "ad_types": [
+    "Комбинаторное",
+    "Графическое",
+    "Товарное",
+    "Страницы каталога",
+    "Нейрообъявление"
+  ],
+  "image_sources": [
+    "Загрузка",
+    "Добавить по ссылке",
+    "Ваши кампании",
+    "ИИ-редактор креативов"
+  ],
+  "smart_center_ratios": ["16:9", "4:3", "1:1", "3:4"],
+  "image_menu": [
+    "Кадрировать",
+    "Задать смарт-центры",
+    "Заменить",
+    "Удалить",
+    "Редактировать изображение",
+    "Изменить пропорции",
+    "Создать видео из изображения"
+  ],
+  "preview_formats_observed": [
+    "Мобильный поиск Яндекса",
+    "Десктопный поиск Яндекса",
+    "Яндекс Карты"
+  ],
+  "testids": [
+    "ImageEditorContent.AddButton",
+    "UnifiedCampaignImageSuggestionsModal.ImageSourcePanel.UPLOAD_BY_LINK",
+    "UnifiedCampaignImageSuggestionsModal.ImageSourcePanel.USER",
+    "UnifiedCampaignImageSuggestionsModal.ImageSourcePanel.AI_GENERATED",
+    "ImageEditor.Preview.Item0.MenuIcon",
+    "ImageSmartCenterForm.Cancel",
+    "MultiBanner.UploadImageBtn",
+    "BannerSummary.Tabs.preview",
+    "BannerSummary.Tabs.displayConditions",
+    "DefaultPreviewGallery.Title"
+  ],
+  "mutation_gates": [
+    "upload_image",
+    "upload_by_url",
+    "ai_generate",
+    "ai_edit",
+    "save_smart_center",
+    "save_ad",
+    "launch_campaign"
+  ]
+}
