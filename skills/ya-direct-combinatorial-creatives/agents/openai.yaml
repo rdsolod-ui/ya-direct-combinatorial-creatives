@@ -1,4 +1,4 @@
 interface:
   display_name: "Yandex Direct Creative System"
   short_description: "Проверка и упаковка изображений комбинаторных объявлений"
-  default_prompt: "Используй $ya-direct-combinatorial-creatives, чтобы собрать безопасный пакет изображений: проверить бриф, требования, кропы, совместимость и mutation gates."
+  default_prompt: "Используй $ya-direct-combinatorial-creatives: сначала выбери маршрут $ya-direct-hypothesis-planning для пригодных данных открутки или $ya-direct-create-new-hypothesis при их отсутствии, затем собери безопасный пакет изображений, кропов и совместимости."

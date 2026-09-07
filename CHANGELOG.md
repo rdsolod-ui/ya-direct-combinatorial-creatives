@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Route usable historical data to `$ya-direct-hypothesis-planning` and no-data
+  discovery to `$ya-direct-create-new-hypothesis`.
+- Add a versioned hypothesis-to-creative JSON handoff contract.
+- Fail closed on ambiguous data, confounded tests, invented targets, and
+  unapproved report exports.
+
 ## 1.0.0 - 2026-09-07
 
 - Add the initial `ya-direct-combinatorial-creatives` skill.

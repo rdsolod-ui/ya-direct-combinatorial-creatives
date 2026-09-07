@@ -5,32 +5,46 @@ description: Prepare, audit, adapt, and package images as systems for Yandex Dir
 
 # Yandex Direct Combinatorial Creatives
 
-Build an evidence-backed creative package, not a single isolated banner.
+Build an evidence-backed creative system, not a single isolated banner. Route
+the strategic hypothesis before producing concepts.
 
 ## Default workflow
 
 1. Separate confirmed facts, assumptions, and missing inputs. Never invent an
    offer, price, date, audience, right, legal disclaimer, or landing claim.
-2. Choose one context: `general_epc`, `carousel`, `product_gallery`, or
+2. Apply the data route in
+   [hypothesis-routing.md](references/hypothesis-routing.md):
+   - usable historical delivery data -> `$ya-direct-hypothesis-planning`;
+   - no usable delivery data -> `$ya-direct-create-new-hypothesis`;
+   - partial or ambiguous data -> `DATA_GAP`; request the missing contract or
+     label the no-data route `EXPLORATORY`, never `DATA_BACKED`.
+   Use `$ya-direct-statistics` when an exact read-only Yandex Direct report
+   contract must be defined. Exporting advertiser data still requires exact
+   approval.
+3. Validate the resulting `hypothesis-handoff.json` against
+   [hypothesis-handoff.schema.json](assets/hypothesis-handoff.schema.json).
+   Do not silently replace its audience, offer, evidence, metric, budget cap,
+   or test variable. Return an incompatible handoff to its source skill.
+4. Choose one context: `general_epc`, `carousel`, `product_gallery`, or
    `mobile_app`. Read [official-requirements.md](references/official-requirements.md)
    and the matching context section before applying limits.
-3. Plan 3–5 genuinely different visual concepts when the brief and traffic
+5. Plan 3–5 genuinely different visual concepts when the brief and traffic
    justify them. Read [banner-design-system.md](references/banner-design-system.md).
-4. Treat every possible image/headline/text/CTA/landing combination as a
+6. Treat every possible image/headline/text/CTA/landing combination as a
    claim. Read [combinatorial-compatibility.md](references/combinatorial-compatibility.md).
-5. Inspect final exports with `scripts/inspect_images.py`; generate approximate
+7. Inspect final exports with `scripts/inspect_images.py`; generate approximate
    1:1, 4:3, 3:4, and 16:9 crop previews with
    `scripts/render_crop_previews.py`.
-6. Record source, rights, concept, ratio, and stable asset ID in `manifest.json`.
+8. Record source, rights, concept, ratio, and stable asset ID in `manifest.json`.
    Use `scripts/build_manifest.py` as a starting point, then complete the
    human-owned fields.
-7. Validate the whole bundle with `scripts/validate_asset_bundle.py`. An
+9. Validate the whole bundle with `scripts/validate_asset_bundle.py`. An
    unknown compatibility cell, unconfirmed rights status, regulated-category
    gap, or technical error blocks `READY_FOR_UPLOAD`.
-8. Produce `action-preview.md` before any external action. Use
+10. Produce `action-preview.md` before any external action. Use
    `scripts/plan_action.py` to classify the step and request action-time
    approval for uploads, AI generation, saves, moderation, launch, or delete.
-9. After an approved external write, perform readback and report the actual
+11. After an approved external write, perform readback and report the actual
    result. Never equate a click with a verified change.
 
 ## Rule classes
@@ -54,6 +68,7 @@ Prefer this package:
 ```text
 output/
 ├── brief.normalized.yaml
+├── hypothesis-handoff.json
 ├── concepts.md
 ├── assets/originals/
 ├── assets/delivery/
@@ -74,6 +89,8 @@ Statuses progress through `DRAFT`, `TECHNICALLY_VALID`,
 
 - Platform limits and context routing:
   [official-requirements.md](references/official-requirements.md)
+- Data/no-data routing and handoff ownership:
+  [hypothesis-routing.md](references/hypothesis-routing.md)
 - Composition, hierarchy, safe zones, concept families:
   [banner-design-system.md](references/banner-design-system.md)
 - Four aspect ratios and smart centers:

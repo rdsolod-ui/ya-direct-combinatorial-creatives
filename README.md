@@ -8,6 +8,8 @@ Repository:
 
 Current MVP includes:
 
+- explicit routing to data-backed or no-history hypothesis planning;
+- a versioned shared hypothesis-to-creative handoff contract;
 - contextual technical image validation;
 - approximate 16:9, 4:3, 1:1, and 3:4 crop previews;
 - conservative asset manifest generation;
@@ -38,3 +40,8 @@ python3 skills/ya-direct-combinatorial-creatives/scripts/check_official_docs.py
 
 Skill entrypoint:
 `skills/ya-direct-combinatorial-creatives/SKILL.md`.
+
+The source tree currently contains unreleased post-`v1.0.0` improvements.
+Publication and global installation are separate operations.
+
+Suite architecture: [ARCHITECTURE.md](ARCHITECTURE.md).

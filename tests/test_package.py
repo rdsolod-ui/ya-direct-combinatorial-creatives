@@ -49,6 +49,19 @@ class PackageTests(unittest.TestCase):
         for name in ("inspect_images.py", "render_crop_previews.py", "build_manifest.py", "validate_asset_bundle.py", "plan_action.py", "check_official_docs.py"):
             self.assertTrue((SKILL / "scripts" / name).is_file())
 
+    def test_hypothesis_routes_and_shared_handoff_are_explicit(self):
+        body = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("$ya-direct-hypothesis-planning", body)
+        self.assertIn("$ya-direct-create-new-hypothesis", body)
+        schema = __import__("json").loads(
+            (SKILL / "assets" / "hypothesis-handoff.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual("1.0", schema["properties"]["schema_version"]["const"])
+        self.assertEqual(
+            {"ya-direct-hypothesis-planning", "ya-direct-create-new-hypothesis"},
+            set(schema["properties"]["source_skill"]["enum"]),
+        )
+
     def test_release_scaffolding_exists(self):
         for relative in (
             "CHANGELOG.md",
