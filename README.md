@@ -1,7 +1,10 @@
 # ya-direct-combinatorial-creatives
 
-Local source for a Codex skill that prepares and audits image systems for
-Yandex Direct combinatorial ads.
+An installable Codex skill that prepares and audits image systems for Yandex
+Direct combinatorial ads.
+
+Repository:
+<https://github.com/rdsolod-ui/ya-direct-combinatorial-creatives>
 
 Current MVP includes:
 
@@ -12,17 +15,25 @@ Current MVP includes:
 - external-action gates;
 - current editor UI map and moderation/design references.
 
-The source does not upload images, save ads, launch campaigns, or guarantee
-moderation. GitHub publication and global installation are intentionally out of
-scope until separately approved.
+The skill does not autonomously upload images, save ads, launch campaigns, or
+guarantee moderation. External transmissions and advertising mutations require
+exact action-time approval and readback.
+
+## Install
+
+```bash
+npx --yes skills add rdsolod-ui/ya-direct-combinatorial-creatives \
+  --skill ya-direct-combinatorial-creatives --agent codex --global --copy --yes
+```
 
 ## Validate
 
 ```bash
 python3 -m pip install -r requirements.txt
+python3 tools/validate_skill.py skills/ya-direct-combinatorial-creatives
 python3 -m py_compile skills/ya-direct-combinatorial-creatives/scripts/*.py
 python3 -m unittest discover -s tests -v
-python3 /path/to/skill-creator/scripts/quick_validate.py skills/ya-direct-combinatorial-creatives
+python3 skills/ya-direct-combinatorial-creatives/scripts/check_official_docs.py
 ```
 
 Skill entrypoint:

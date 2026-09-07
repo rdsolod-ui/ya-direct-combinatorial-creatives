@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Yandex Direct Combinatorial Creatives",
+      "description": "Prepare and audit image systems for combinatorial ads.",
+      "skills": [
+        "ya-direct-combinatorial-creatives"
+      ]
+    }
+  ]
+}
